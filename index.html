@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kavin.Projectz.Zone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#000000;
+--text:#ffffff;
+--glass:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.08);
+--card:rgba(255,255,255,0.05);
+--input:rgba(255,255,255,0.08);
+}
+
+body.light{
+--bg:#ffffff;
+--text:#000000;
+--glass:rgba(0,0,0,0.05);
+--border:rgba(0,0,0,0.08);
+--card:rgba(0,0,0,0.04);
+--input:rgba(0,0,0,0.06);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.4s;
+}
+
+.bg{
+position:fixed;
+inset:0;
+z-index:-2;
+background:var(--bg);
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1400px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 24px;
+background:var(--glass);
+backdrop-filter:blur(20px);
+border:1px solid var(--border);
+border-radius:30px;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.btn{
+padding:12px 18px;
+border:none;
+border-radius:18px;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px 50px;
+}
+
+.hero h1{
+font-size:85px;
+background:linear-gradient(45deg,#ff0000,#b026ff,#ff4444);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:22px;
+margin-top:20px;
+}
+
+/* PROJECTS */
+.section{
+padding:80px 30px;
+}
+
+.title{
+text-align:center;
+font-size:50px;
+margin-bottom:40px;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.searchbox input{
+width:100%;
+padding:18px;
+border:none;
+outline:none;
+border-radius:20px;
+background:var(--input);
+color:var(--text);
+margin-bottom:30px;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.card{
+padding:28px;
+background:var(--card);
+border-radius:28px;
+border:1px solid var(--border);
+}
+
+.card h2{
+background:linear-gradient(45deg,#ff0000,#b026ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:10px;
+}
+
+footer{
+padding:40px;
+text-align:center;
+opacity:.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- NAV -->
+<nav>
+
+<div class="logo">Kavin.Projectz.Zone</div>
+
+<div style="display:flex;gap:10px;">
+
+<a class="btn" href="https://www.youtube.com/@kavin_projectz_zone" target="_blank">YouTube</a>
+
+<button class="btn" onclick="toggleTheme()">Theme</button>
+
+<button class="btn" onclick="adminLogin()">Admin</button>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Kavin.Projectz.Zone</h1>
+<p>Arduino • ESP32 • IoT • Tech Projects</p>
+</section>
+
+<!-- PROJECTS -->
+<section class="section">
+
+<h1 class="title">Latest Projects</h1>
+
+<div class="searchbox">
+<input id="search" placeholder="Search Projects..." onkeyup="searchProjects()">
+</div>
+
+<div class="projects" id="container"></div>
+
+</section>
+
+<footer>Kavin.Projectz.Zone © 2026</footer>
+
+<script>
+
+/* THEME */
+function toggleTheme(){
+document.body.classList.toggle("light");
+localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+}
+
+if(localStorage.getItem("theme")==="light"){
+document.body.classList.add("light");
+}
+
+/* LOAD */
+function loadProjects(){
+
+let list = JSON.parse(localStorage.getItem("kpz") || "[]");
+container.innerHTML = "";
+
+list.forEach((p,i)=>{
+
+container.innerHTML += `
+<div class="card">
+
+<h2>${p.name}</h2>
+<p><b>Components:</b><br>${p.comp.replace(/\n/g,"<br>")}</p>
+
+<button class="btn" onclick="openProject(${i})">OPEN</button>
+
+</div>
+`;
+
+});
+
+}
+
+/* OPEN */
+function openProject(i){
+
+let p = JSON.parse(localStorage.getItem("kpz"))[i];
+
+let win = window.open("","_blank");
+
+win.document.write(`
+<html>
+<head>
+<title>${p.name}</title>
+<style>
+body{background:#000;color:#fff;font-family:Poppins;padding:30px;}
+pre{background:#111;padding:20px;border-radius:15px;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+
+<h1>${p.name}</h1>
+
+<h2>Components</h2>
+<div>${p.comp.replace(/\n/g,"<br>")}</div>
+
+<h2>Code</h2>
+<pre>${p.code}</pre>
+
+</body>
+</html>
+`);
+
+win.document.close();
+}
+
+/* ================= ADMIN PANEL ================= */
+
+function adminLogin(){
+
+let win = window.open("","_blank");
+
+win.document.write(`
+<html>
+<head>
+<title>Admin Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:#000;
+color:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+width:90%;
+max-width:800px;
+background:#111;
+padding:25px;
+border-radius:15px;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#222;
+color:#fff;
+}
+
+textarea{
+resize:none;
+height:120px;
+}
+
+.code{
+height:220px;
+}
+
+.btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff0000,#b026ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box" id="login">
+
+<h2>Admin Login</h2>
+
+<input id="u" placeholder="Username">
+<input id="p" type="password" placeholder="Password">
+
+<button class="btn" onclick="login()">LOGIN</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let u=document.getElementById("u").value;
+let p=document.getElementById("p").value;
+
+if(u==="admin" && p==="kpz2026"){
+
+document.body.innerHTML = \`
+
+<div class="box">
+
+<h2>Upload Project</h2>
+
+<input id="name" placeholder="Project Name">
+
+<textarea id="comp" placeholder="Components (max 20 lines)"></textarea>
+<textarea id="code" class="code" placeholder="Code (1000+ lines)"></textarea>
+
+<button class="btn" onclick="save()">UPLOAD</button>
+
+</div>
+
+\`;
+
+}else{
+alert("Wrong username or password");
+}
+
+}
+
+function save(){
+
+let name=document.getElementById("name").value;
+let comp=document.getElementById("comp").value;
+let code=document.getElementById("code").value;
+
+if(comp.split("\\n").length>20){
+alert("Max 20 lines only");
+return;
+}
+
+let list=JSON.parse(localStorage.getItem("kpz") || "[]");
+
+list.push({name:name,comp:comp,code:code});
+
+localStorage.setItem("kpz", JSON.stringify(list));
+
+alert("Uploaded!");
+window.close();
+
+}
+
+<\/script>
+
+</body>
+</html>
+`);
+
+}
+
+/* SEARCH */
+function searchProjects(){
+
+let input=document.getElementById("search").value.toLowerCase();
+let cards=document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+cards[i].style.display =
+cards[i].innerText.toLowerCase().includes(input) ? "" : "none";
+}
+
+}
+
+loadProjects();
+
+</script>
+
+</body>
+</html>
